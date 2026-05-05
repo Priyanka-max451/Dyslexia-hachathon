@@ -46,14 +46,15 @@ async function runAnalysis() {
     if (!res.ok) throw new Error(`Server error: ${res.status}`);
     const data = await res.json();
 
-    renderAnalysis(data);
-
+    // Check if perfect reading
     if (data.weaknesses.length === 0 && data.errors.length === 0 && data.skipped_words.length === 0) {
+      renderAnalysis(data);
       show("step-success");
     } else {
-      show("step-analysis");
-      await renderExercises(data.weaknesses);
-      show("step-exercises");
+      // Store analysis data and redirect to result page
+      sessionStorage.setItem("analysisData", JSON.stringify(data));
+      const primaryWeakness = data.weaknesses[0] || "spelling error";
+      window.location.href = `result.html?type=${encodeURIComponent(primaryWeakness)}`;
     }
 
   } catch (err) {

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Analysis Results - ReadSpark</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Lexend+Deca:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    .result-accuracy-bar {
+      width: 100%;
+      height: 12px;
+      background: #e8e8e8;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .result-accuracy-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4caf50, #8bc34a);
+      transition: width 0.6s ease;
+      border-radius: 10px;
+    }
+
+    .result-accuracy-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: #4caf50;
+      margin-bottom: 5px;
+    }
+
+    .result-accuracy-label {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .result-errors-highlight {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 6px;
+    }
+
+    .error-word {
+      background: #ffebee;
+      color: #c62828;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      margin: 0 4px;
+    }
+
+    .correct-word {
+      color: #2e7d32;
+      font-weight: 600;
+    }
+
+    .weakness-tag {
+      display: inline-block;
+      background: #e3f2fd;
+      border: 2px solid #2196f3;
+      color: #1976d2;
+      padding: 8px 16px;
+      border-radius: 20px;
+      margin: 8px 8px 8px 0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 10px 20px;
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #666;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      background: #e8e8e8;
+      color: #333;
+    }
+
+    .result-section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .exercise-block {
+      background: #f9f9f9;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border-left: 4px solid #2196f3;
+    }
+
+    .exercise-type {
+      font-weight: 600;
+      color: #1976d2;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .exercise-instruction {
+      color: #333;
+      font-size: 14px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .exercise-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .exercise-item {
+      background: white;
+      border: 1px solid #e0e0e0;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .exercise-sentence {
+      background: white;
+      border: 1px solid #e0e0e0;
+      padding: 12px;
+      border-radius: 4px;
+      font-size: 14px;
+      margin-top: 10px;
+      font-style: italic;
+      color: #555;
+    }
+
+    .next-button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 30px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .next-button:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #2196f3;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">ReadSpark</span>
+    </div>
+    <p class="tagline">Your personalized learning plan</p>
+  </header>
+
+  <main class="container">
+
+    <button class="back-button" onclick="goBack()">← Back to Practice</button>
+
+    <!-- Results Card -->
+    <section class="card result-card">
+      <div class="step-badge">Analysis</div>
+      <h2 class="card-title" id="result-title">Your Reading Analysis</h2>
+      
+      <div id="result-content">
+        <div class="loading">
+          <div class="spinner"></div>
+          Loading your results...
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Exercises Section -->
+    <section class="card exercise-card">
+      <div class="step-badge">Practice</div>
+      <h2 class="card-title">Personalized Exercises</h2>
+      <p class="card-sub">Complete these exercises to improve your reading.</p>
+      <div id="exercise-container">
+        <div class="loading">
+          <div class="spinner"></div>
+          Loading exercises...
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>ReadSpark · AI-Powered Learning · No data leaves your device</p>
+  </footer>
+
+  <script src="result-script.js"></script>
+</body>
+</html>

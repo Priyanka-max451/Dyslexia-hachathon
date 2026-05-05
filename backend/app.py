@@ -48,6 +48,18 @@ def phonetic_similar(original_word, typed_word):
     return ratio >= 0.75 and original_word != typed_word
 
 
+def detect_error_type(original_word, typed_word):
+    """
+    Detect specific error type: missing letters, extra letters, etc.
+    """
+    if len(typed_word) < len(original_word):
+        return "missing letters"
+    elif len(typed_word) > len(original_word):
+        return "extra letters"
+    else:
+        return "letter substitution"
+
+
 def analyze_pair(original_word, typed_word):
     """
     Given one original word and the closest typed match,
@@ -59,14 +71,11 @@ def analyze_pair(original_word, typed_word):
 
     if bd_confusion(original_word, typed_word):
         errors.append("b/d confusion")
-
-    if len(original_word) > 6 and original_word != typed_word and "b/d confusion" not in errors:
-        errors.append("long word difficulty")
-
-    if phonetic_similar(original_word, typed_word) and "b/d confusion" not in errors:
+    elif phonetic_similar(original_word, typed_word):
         errors.append("phonetic confusion")
-
-    if not errors and original_word != typed_word:
+    elif len(original_word) > 6 and original_word != typed_word:
+        errors.append("long word difficulty")
+    else:
         errors.append("spelling error")
 
     return errors
@@ -110,15 +119,22 @@ def analyze():
         else:
             skipped_words.append(orig)
 
-    # Also check if any long words were skipped (still a weakness signal)
-    for w in skipped_words:
-        if len(w) > 6:
-            weaknesses_set.add("long word difficulty")
+    # Add skipped words as weakness signal
+    if skipped_words:
+        weaknesses_set.add("skipping words")
+
+    # Calculate accuracy
+    total_words = len(original_words)
+    error_count = len(errors) + len(skipped_words)
+    accuracy = ((total_words - error_count) / total_words * 100) if total_words > 0 else 100.0
+    accuracy = round(accuracy, 1)
 
     return jsonify({
         "weaknesses": list(weaknesses_set),
         "errors": errors,
-        "skipped_words": skipped_words
+        "skipped_words": skipped_words,
+        "accuracy": accuracy,
+        "total_words": total_words
     })
 
 
@@ -141,6 +157,11 @@ EXERCISES = {
     "spelling error": [
         {"type": "word", "instruction": "Use 'look, cover, write, check' for each word you misspelled.", "items": []},
         {"type": "tip", "instruction": "Tip: Say the word in syllables while writing it.", "items": []}
+    ],
+    "skipping words": [
+        {"type": "focus", "instruction": "Read one word at a time. Point to each word as you read:", "items": ["the", "boy", "had", "a", "big", "dog", "and", "a", "phone"]},
+        {"type": "sentence", "instruction": "Read slowly, stopping after each word:", "items": ["The boy had a big dog and a phone"]},
+        {"type": "tip", "instruction": "Tip: Use a finger or ruler to track each word from left to right.", "items": []}
     ]
 }
 
