@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dyslexia Learning Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Lexend+Deca:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">ReadSpark</span>
+    </div>
+    <p class="tagline">AI-powered dyslexia learning assistant</p>
+  </header>
+
+  <main class="container">
+
+    <!-- STEP 1: Reading Panel -->
+    <section class="card reading-card" id="step-read">
+      <div class="step-badge">Step 1</div>
+      <h2 class="card-title">Read This Text</h2>
+      <p class="card-sub">Take your time. Read it as carefully as you can.</p>
+      <div class="reading-box" id="original-text">
+        The boy had a big dog and a phone
+      </div>
+    </section>
+
+    <!-- STEP 2: Input Panel -->
+    <section class="card input-card" id="step-type">
+      <div class="step-badge">Step 2</div>
+      <h2 class="card-title">Now Type What You Read</h2>
+      <p class="card-sub">Type the sentence from memory — do your best!</p>
+      <textarea
+        id="typed-input"
+        class="typing-area"
+        placeholder="Start typing here…"
+        rows="4"
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="none"
+      ></textarea>
+      <button class="btn-primary" id="analyze-btn" onclick="runAnalysis()">
+        <span class="btn-icon">✦</span> Analyze My Reading
+      </button>
+    </section>
+
+    <!-- STEP 3: Analysis Panel -->
+    <section class="card analysis-card hidden" id="step-analysis">
+      <div class="step-badge">Step 3</div>
+      <h2 class="card-title">Your Analysis</h2>
+
+      <div class="results-grid">
+        <div class="result-block" id="block-weaknesses">
+          <h3 class="result-label">Detected Patterns</h3>
+          <div class="tag-list" id="weakness-tags"></div>
+        </div>
+        <div class="result-block" id="block-errors">
+          <h3 class="result-label">Word Errors</h3>
+          <div id="error-list"></div>
+        </div>
+        <div class="result-block" id="block-skipped">
+          <h3 class="result-label">Skipped Words</h3>
+          <div class="tag-list" id="skipped-tags"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: Exercises Panel -->
+    <section class="card exercise-card hidden" id="step-exercises">
+      <div class="step-badge">Step 4</div>
+      <h2 class="card-title">Your Personalised Exercises</h2>
+      <p class="card-sub">Practice these to strengthen your specific reading patterns.</p>
+      <div id="exercise-container"></div>
+    </section>
+
+    <!-- All-clear state -->
+    <section class="card success-card hidden" id="step-success">
+      <div class="success-icon">🌟</div>
+      <h2 class="card-title">Perfect Reading!</h2>
+      <p class="card-sub">No errors detected. Excellent work — keep it up!</p>
+      <button class="btn-secondary" onclick="resetApp()">Try Again</button>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>ReadSpark · Local AI · No data leaves your device</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
