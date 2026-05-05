@@ -8,50 +8,150 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Lexend+Deca:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    .result-accuracy-bar {
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+    
+    .tab-btn {
+      padding: 12px 20px;
+      background: #f5f5f5;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: #666;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+    }
+    
+    .tab-btn.active {
+      border-bottom-color: #2196f3;
+      color: #2196f3;
+      background: white;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+
+    .accuracy-section {
+      text-align: center;
+      margin: 20px 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+      border-radius: 8px;
+    }
+
+    .accuracy-big {
+      font-size: 48px;
+      font-weight: 700;
+      color: #4caf50;
+      margin: 10px 0;
+    }
+
+    .accuracy-bar {
       width: 100%;
-      height: 12px;
+      height: 16px;
       background: #e8e8e8;
       border-radius: 10px;
       overflow: hidden;
-      margin: 20px 0;
+      margin: 15px 0;
     }
 
-    .result-accuracy-fill {
+    .accuracy-fill {
       height: 100%;
       background: linear-gradient(90deg, #4caf50, #8bc34a);
-      transition: width 0.6s ease;
+      transition: width 0.8s ease;
       border-radius: 10px;
     }
 
-    .result-accuracy-text {
-      font-size: 24px;
-      font-weight: 700;
-      color: #4caf50;
-      margin-bottom: 5px;
+    .improvement-badge {
+      display: inline-block;
+      background: #c8e6c9;
+      color: #2e7d32;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      margin-top: 10px;
+      font-size: 13px;
     }
 
-    .result-accuracy-label {
-      font-size: 14px;
-      color: #666;
-      margin-bottom: 15px;
-    }
-
-    .result-errors-highlight {
-      background: #fff3cd;
-      border-left: 4px solid #ffc107;
-      padding: 15px;
+    .weakness-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin: 15px 0;
-      border-radius: 6px;
+    }
+
+    .weakness-tab {
+      padding: 10px 16px;
+      background: #e3f2fd;
+      border: 2px solid #2196f3;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #1976d2;
+      transition: all 0.3s ease;
+    }
+
+    .weakness-tab.active {
+      background: #2196f3;
+      color: white;
+    }
+
+    .weakness-tab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+    }
+
+    .weakness-content {
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    .weakness-content.active {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .error-highlight {
+      background: #ffebee;
+      border-left: 4px solid #f44336;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 4px;
+    }
+
+    .error-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
     }
 
     .error-word {
-      background: #ffebee;
+      background: #ffcdd2;
       color: #c62828;
-      padding: 2px 6px;
+      padding: 4px 8px;
       border-radius: 4px;
+      font-family: monospace;
       font-weight: 600;
-      margin: 0 4px;
     }
 
     .correct-word {
@@ -59,16 +159,199 @@
       font-weight: 600;
     }
 
-    .weakness-tag {
-      display: inline-block;
-      background: #e3f2fd;
-      border: 2px solid #2196f3;
-      color: #1976d2;
-      padding: 8px 16px;
-      border-radius: 20px;
-      margin: 8px 8px 8px 0;
+    .explanation-box {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 4px;
       font-size: 13px;
+      color: #856404;
+    }
+
+    .quiz-container {
+      margin: 20px 0;
+    }
+
+    .quiz-question {
+      background: #f9f9f9;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 6px;
+      border-left: 4px solid #2196f3;
+    }
+
+    .quiz-question-text {
       font-weight: 600;
+      color: #333;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-option {
+      padding: 10px 12px;
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-option:hover {
+      border-color: #2196f3;
+      background: #f5f5f5;
+    }
+
+    .quiz-option.selected {
+      border-color: #2196f3;
+      background: #e3f2fd;
+      color: #1976d2;
+      font-weight: 600;
+    }
+
+    .quiz-option.correct {
+      border-color: #4caf50;
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .quiz-option.incorrect {
+      border-color: #f44336;
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .quiz-feedback.correct {
+      background: #c8e6c9;
+      color: #2e7d32;
+    }
+
+    .quiz-feedback.incorrect {
+      background: #ffccbc;
+      color: #d84315;
+    }
+
+    .progress-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 15px 0;
+    }
+
+    .stat-box {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+      border-top: 3px solid #2196f3;
+    }
+
+    .stat-number {
+      font-size: 28px;
+      font-weight: 700;
+      color: #2196f3;
+      margin: 5px 0;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #666;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .syllable-break {
+      display: inline-block;
+      background: #e0e0e0;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin: 4px;
+      font-family: monospace;
+      font-weight: 600;
+    }
+
+    .letter-visual {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+    }
+
+    .letter-box {
+      font-size: 48px;
+      font-weight: 700;
+      padding: 20px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 80px;
+    }
+
+    .letter-box.bd-b {
+      background: #e3f2fd;
+      color: #1976d2;
+    }
+
+    .letter-box.bd-d {
+      background: #f3e5f5;
+      color: #7b1fa2;
+    }
+
+    .quiz-score {
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+
+    .quiz-score-number {
+      font-size: 36px;
+      font-weight: 700;
+      color: #2e7d32;
+    }
+
+    .quiz-score-label {
+      color: #1b5e20;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    .btn-check {
+      background: #2196f3;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-check:hover {
+      background: #1976d2;
+      transform: translateY(-2px);
+    }
+
+    .btn-check:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .back-button {
@@ -89,111 +372,6 @@
       background: #e8e8e8;
       color: #333;
     }
-
-    .result-section {
-      margin-bottom: 30px;
-    }
-
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #333;
-      margin-bottom: 15px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .exercise-block {
-      background: #f9f9f9;
-      padding: 15px;
-      margin-bottom: 15px;
-      border-radius: 6px;
-      border-left: 4px solid #2196f3;
-    }
-
-    .exercise-type {
-      font-weight: 600;
-      color: #1976d2;
-      font-size: 13px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .exercise-instruction {
-      color: #333;
-      font-size: 14px;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-
-    .exercise-items {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .exercise-item {
-      background: white;
-      border: 1px solid #e0e0e0;
-      padding: 8px 12px;
-      border-radius: 4px;
-      font-size: 13px;
-      font-family: 'Courier New', monospace;
-    }
-
-    .exercise-sentence {
-      background: white;
-      border: 1px solid #e0e0e0;
-      padding: 12px;
-      border-radius: 4px;
-      font-size: 14px;
-      margin-top: 10px;
-      font-style: italic;
-      color: #555;
-    }
-
-    .next-button {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 12px 30px;
-      background: #4caf50;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-
-    .next-button:hover {
-      background: #45a049;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
-    }
-
-    .loading {
-      text-align: center;
-      padding: 40px 20px;
-      color: #999;
-    }
-
-    .spinner {
-      border: 3px solid #f3f3f3;
-      border-top: 3px solid #2196f3;
-      border-radius: 50%;
-      width: 30px;
-      height: 30px;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 15px;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
   </style>
 </head>
 <body>
@@ -203,39 +381,81 @@
       <span class="logo-icon">◈</span>
       <span class="logo-text">ReadSpark</span>
     </div>
-    <p class="tagline">Your personalized learning plan</p>
+    <p class="tagline">Your personalized learning analysis</p>
   </header>
 
   <main class="container">
 
     <button class="back-button" onclick="goBack()">← Back to Practice</button>
 
-    <!-- Results Card -->
-    <section class="card result-card">
-      <div class="step-badge">Analysis</div>
-      <h2 class="card-title" id="result-title">Your Reading Analysis</h2>
-      
-      <div id="result-content">
-        <div class="loading">
-          <div class="spinner"></div>
-          Loading your results...
-        </div>
-      </div>
+    <!-- Main Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(event, 'analysis')">📊 Analysis</button>
+      <button class="tab-btn" onclick="switchTab(event, 'exercises')">💪 Exercises</button>
+      <button class="tab-btn" onclick="switchTab(event, 'quiz')">🧠 Quiz</button>
+      <button class="tab-btn" onclick="switchTab(event, 'progress')">📈 Progress</button>
+    </div>
 
-    </section>
-
-    <!-- Exercises Section -->
-    <section class="card exercise-card">
-      <div class="step-badge">Practice</div>
-      <h2 class="card-title">Personalized Exercises</h2>
-      <p class="card-sub">Complete these exercises to improve your reading.</p>
-      <div id="exercise-container">
-        <div class="loading">
-          <div class="spinner"></div>
-          Loading exercises...
+    <!-- ANALYSIS TAB -->
+    <div id="analysis" class="tab-content active">
+      <section class="card">
+        <div class="step-badge">Analysis</div>
+        <h2 class="card-title">Your Reading Analysis</h2>
+        
+        <!-- Accuracy Section -->
+        <div class="accuracy-section">
+          <div class="accuracy-big" id="accuracy-display">---</div>
+          <div>Reading Accuracy</div>
+          <div class="accuracy-bar">
+            <div class="accuracy-fill" id="accuracy-bar"></div>
+          </div>
+          <div id="improvement-display" style="display: none;">
+            <div class="improvement-badge" id="improvement-badge"></div>
+          </div>
         </div>
-      </div>
-    </section>
+
+        <!-- Weaknesses -->
+        <div id="weaknesses-section">
+          <h3 style="margin: 20px 0 15px; font-size: 16px;">Detected Patterns</h3>
+          <div class="weakness-tabs" id="weakness-tabs"></div>
+        </div>
+
+        <!-- Weakness Details -->
+        <div id="weakness-details"></div>
+
+        <!-- Explanations -->
+        <div id="explanations-section" style="margin-top: 20px;"></div>
+      </section>
+    </div>
+
+    <!-- EXERCISES TAB -->
+    <div id="exercises" class="tab-content">
+      <section class="card">
+        <div class="step-badge">Practice</div>
+        <h2 class="card-title">Personalized Exercises</h2>
+        <p class="card-sub">Complete these exercises to improve your reading.</p>
+        <div id="exercise-container"></div>
+      </section>
+    </div>
+
+    <!-- QUIZ TAB -->
+    <div id="quiz" class="tab-content">
+      <section class="card">
+        <div class="step-badge">Challenge</div>
+        <h2 class="card-title">Interactive Quiz</h2>
+        <p class="card-sub">Test your understanding with this adaptive quiz.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <!-- PROGRESS TAB -->
+    <div id="progress" class="tab-content">
+      <section class="card">
+        <div class="step-badge">Journey</div>
+        <h2 class="card-title">Your Learning Progress</h2>
+        <div id="progress-container"></div>
+      </section>
+    </div>
 
   </main>
 
